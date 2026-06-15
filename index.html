@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Onglerie Romy – Princesa Nail</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --rose:    #f472b6;
+    --rose-deep: #be185d;
+    --gold:    #f9a825;
+    --cream:   #fff8f9;
+    --dark:    #1a0a12;
+    --mid:     #6b3a52;
+    --light:   #fce4ec;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(255,248,249,.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(244,114,182,.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--rose-deep);
+    letter-spacing: .04em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: .875rem;
+    font-weight: 500;
+    color: var(--mid);
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--rose-deep); }
+  .contact-btn {
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: #fff !important;
+    padding: .45rem 1.2rem;
+    border-radius: 99px;
+    font-weight: 500 !important;
+    transition: opacity .2s !important;
+  }
+  .contact-btn:hover { opacity: .85; color: #fff !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, #fce4ec 0%, var(--cream) 70%);
+    z-index: 0;
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: .35;
+    z-index: 0;
+    animation: drift 8s ease-in-out infinite alternate;
+  }
+  .blob-1 { width: 420px; height: 420px; background: var(--rose); top: -120px; right: -80px; animation-delay: 0s; }
+  .blob-2 { width: 280px; height: 280px; background: var(--gold); bottom: 60px; left: -60px; animation-delay: 3s; }
+  @keyframes drift { from { transform: translateY(0) scale(1); } to { transform: translateY(30px) scale(1.06); } }
+
+  .hero-inner { position: relative; z-index: 1; }
+
+  .avatar-ring {
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(135deg, var(--gold), var(--rose), var(--rose-deep));
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 8px 32px rgba(244,114,182,.4);
+  }
+  .avatar-placeholder {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  .handle {
+    font-size: .9rem;
+    font-weight: 500;
+    color: var(--mid);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: .4rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: .5rem;
+  }
+  .tagline {
+    font-size: 1.05rem;
+    color: var(--mid);
+    font-style: italic;
+    margin-bottom: 2rem;
+  }
+  .hero-cta {
+    display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: #fff;
+    padding: .75rem 2rem;
+    border-radius: 99px;
+    font-weight: 500;
+    font-size: .95rem;
+    text-decoration: none;
+    box-shadow: 0 4px 18px rgba(244,114,182,.4);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(244,114,182,.5); }
+  .btn-outline {
+    border: 1.5px solid var(--rose);
+    color: var(--rose-deep);
+    padding: .75rem 2rem;
+    border-radius: 99px;
+    font-weight: 500;
+    font-size: .95rem;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+  .btn-outline:hover { background: var(--light); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .section-label {
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    color: var(--rose);
+    margin-bottom: .6rem;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: var(--dark);
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: var(--mid);
+    max-width: 540px;
+    line-height: 1.7;
+    font-size: .95rem;
+  }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  /* SERVICES */
+  #services { background: #fff; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .service-card {
+    border: 1px solid rgba(244,114,182,.2);
+    border-radius: 1.25rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: box-shadow .25s, transform .25s;
+    background: var(--cream);
+  }
+  .service-card:hover { box-shadow: 0 8px 32px rgba(244,114,182,.2); transform: translateY(-4px); }
+  .service-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--dark);
+    margin-bottom: .5rem;
+  }
+  .service-price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--rose-deep);
+    font-family: 'Playfair Display', serif;
+  }
+  .service-desc { font-size: .82rem; color: var(--mid); margin-top: .35rem; line-height: 1.5; }
+
+  /* BIO */
+  #bio { background: var(--cream); }
+  .bio-wrapper {
+    display: flex;
+    gap: 4rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .bio-text { flex: 1 1 320px; }
+  .bio-text p { color: var(--mid); line-height: 1.8; font-size: .95rem; margin-bottom: 1rem; }
+  .bio-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--rose-deep);
+    border-left: 3px solid var(--rose);
+    padding-left: 1.2rem;
+    margin: 1.5rem 0;
+    line-height: 1.4;
+  }
+  .bio-aside {
+    flex: 0 0 260px;
+    background: linear-gradient(135deg, var(--rose-deep), #9d174d);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    color: #fff;
+  }
+  .bio-aside h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 1rem; }
+  .bio-aside ul { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+  .bio-aside li { font-size: .9rem; display: flex; gap: .6rem; align-items: center; opacity: .9; }
+
+  /* CONTACT FAB */
+  .contact-fab {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    z-index: 200;
+    display: flex; flex-direction: column; align-items: flex-end; gap: .75rem;
+  }
+  .fab-toggle {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    border: none; cursor: pointer;
+    font-size: 1.6rem;
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(244,114,182,.55);
+    transition: transform .2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .fab-toggle:hover { transform: scale(1.08); }
+  .contact-panel {
+    background: #fff;
+    border-radius: 1.25rem;
+    box-shadow: 0 12px 48px rgba(26,10,18,.18);
+    padding: 2rem;
+    width: 300px;
+    transform-origin: bottom right;
+    transform: scale(0);
+    opacity: 0;
+    transition: transform .3s cubic-bezier(.34,1.56,.64,1), opacity .25s;
+    pointer-events: none;
+  }
+  .contact-panel.open {
+    transform: scale(1);
+    opacity: 1;
+    pointer-events: all;
+  }
+  .contact-panel h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--dark);
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid var(--light);
+    padding-bottom: .8rem;
+  }
+  .c-row {
+    display: flex; align-items: flex-start; gap: .75rem;
+    margin-bottom: 1rem;
+  }
+  .c-icon {
+    width: 36px; height: 36px; border-radius: .6rem;
+    background: var(--light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    color: var(--rose-deep);
+  }
+  .c-info { flex: 1; }
+  .c-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--mid); display: block; margin-bottom: .15rem; }
+  .c-val { font-size: .9rem; color: var(--dark); font-weight: 500; }
+  .c-val a { color: var(--rose-deep); text-decoration: none; }
+  .c-val a:hover { text-decoration: underline; }
+  .c-divider { height: 1px; background: var(--light); margin: 1rem 0; }
+  .ig-link {
+    display: flex; align-items: center; gap: .6rem;
+    background: linear-gradient(135deg, #f472b6, #9333ea);
+    color: #fff;
+    text-decoration: none;
+    border-radius: .75rem;
+    padding: .65rem 1rem;
+    font-size: .85rem;
+    font-weight: 500;
+    transition: opacity .2s;
+  }
+  .ig-link:hover { opacity: .88; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    font-size: .8rem;
+    color: var(--mid);
+    border-top: 1px solid rgba(244,114,182,.15);
+    background: #fff;
+  }
+  footer span { color: var(--rose-deep); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    nav { padding: .8rem 1.2rem; }
+    .nav-links li:not(:last-child) { display: none; }
+    .bio-aside { flex: 1 1 100%; }
+    .contact-panel { width: 260px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Onglerie Romy</span>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#bio">À propos</a></li>
+    <li><a href="#" class="contact-btn" onclick="toggleContact(event)">📞 Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="hero-inner">
+    <div class="avatar-ring">
+      <div class="avatar-placeholder">💅</div>
+    </div>
+    <p class="handle">@onglerie_romy</p>
+    <h1>Princesa Nail</h1>
+    <p class="tagline">Life is not perfect, but your nails can be 💅🩷</p>
+    <div class="hero-cta">
+      <a href="#services" class="btn-primary">Voir les tarifs</a>
+      <a href="#bio" class="btn-outline">En savoir plus</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES / TARIFS -->
+<section id="services">
+  <div class="section-inner">
+    <span class="section-label">Nos prestations</span>
+    <h2 class="section-title">Tarifs &amp; Services 💅</h2>
+    <p class="section-sub">Des soins de qualité pour sublimer vos mains et vos pieds, avec prise de rendez-vous un jour à l'avance par téléphone à partir de 10h du matin.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">💅</span>
+        <div class="service-name">Gel sur ongle naturel</div>
+        <div class="service-price">1 000 DA</div>
+        <div class="service-desc">Pose de gel sur vos ongles naturels pour un résultat parfait et durable.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">✨</span>
+        <div class="service-name">Vernis semi-permanent</div>
+        <div class="service-price">1 000 DA</div>
+        <div class="service-desc">Couleur intense et longue tenue grâce au vernis semi-permanent.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🦶</span>
+        <div class="service-name">Pose capsule pied</div>
+        <div class="service-price">à partir de 1 000 DA</div>
+        <div class="service-desc">Pose de capsules sur les pieds pour un look soigné et élégant.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🙌</span>
+        <div class="service-name">Pose capsule main</div>
+        <div class="service-price">à partir de 1 500 DA</div>
+        <div class="service-desc">Pose de capsules sur les mains pour des ongles parfaits et résistants.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">💎</span>
+        <div class="service-name">Déco par doigt</div>
+        <div class="service-price">100 DA / doigt</div>
+        <div class="service-desc">Nail art classique pour personnaliser chaque ongle selon vos envies.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🌸</span>
+        <div class="service-name">Déco 3D par doigt</div>
+        <div class="service-price">200 DA / doigt</div>
+        <div class="service-desc">Nail art en relief 3D pour un effet ultra glamour et tendance.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🤍</span>
+        <div class="service-name">French / Baby Bommer</div>
+        <div class="service-price">+ 500 DA</div>
+        <div class="service-desc">Option French manucure ou effet baby boomer en supplément sur toute pose.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🦶</span>
+        <div class="service-name">Dépose pied</div>
+        <div class="service-price">500 DA</div>
+        <div class="service-desc">Dépose soigneuse des anciens ongles ou capsules sur les pieds.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🖐️</span>
+        <div class="service-name">Dépose main</div>
+        <div class="service-price">800 DA</div>
+        <div class="service-desc">Dépose soigneuse des anciens ongles ou capsules sur les mains.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIO -->
+<section id="bio">
+  <div class="section-inner">
+    <span class="section-label">Notre histoire</span>
+    <h2 class="section-title">À propos de Romy</h2>
+    <div class="bio-wrapper">
+      <div class="bio-text">
+        <blockquote class="bio-quote">"Life is not perfect, but your nails can be."</blockquote>
+        <p>Bienvenue chez <strong>Onglerie Romy – Princesa Nail</strong>, votre salon de beauté de confiance situé à El Harrach, Zemirli, Alger. Depuis ses débuts, Romy s'est forgé une réputation solide grâce à son souci du détail, son sens artistique et sa passion pour la beauté au naturel.</p>
+        <p>Avec plus de <strong>1 632 réalisations</strong> publiées et une communauté fidèle de <strong>15 000 abonnées</strong>, chaque prestation est pensée comme une œuvre d'art unique. Romy propose des conseils personnalisés, des soins de qualité et une ambiance chaleureuse pour que chaque cliente reparte le sourire aux lèvres.</p>
+        <p>Les rendez-vous se fixent <strong>un jour à l'avance par téléphone</strong>, à partir de 10h du matin. N'hésitez pas à appeler ou écrire pour réserver votre créneau !</p>
+      </div>
+      <div class="bio-aside">
+        <h3>📍 Infos rapides</h3>
+        <ul>
+          <li>💅 <strong>Onglerie Romy</strong></li>
+          <li>👑 Princesa Nail</li>
+          <li>📍 El Harrach, Zemirli — Alger</li>
+          <li>📞 0791 242 574</li>
+          <li>📸 @onglerie_romy</li>
+          <li>🕙 RDV : J-1 par tél dès 10h</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Fait avec 🩷 pour <span>Onglerie Romy – Princesa Nail</span> &nbsp;|&nbsp; El Harrach, Zemirli, Alger &nbsp;|&nbsp; 0791 242 574
+</footer>
+
+<!-- CONTACT FLOATING PANEL -->
+<div class="contact-fab">
+  <div class="contact-panel" id="contactPanel">
+    <h3>📞 Nous contacter</h3>
+    <div class="c-row">
+      <div class="c-icon">👑</div>
+      <div class="c-info">
+        <span class="c-label">Nom du salon</span>
+        <span class="c-val">Onglerie Romy – Princesa Nail</span>
+      </div>
+    </div>
+    <div class="c-row">
+      <div class="c-icon">📞</div>
+      <div class="c-info">
+        <span class="c-label">Téléphone</span>
+        <span class="c-val"><a href="tel:0791242574">0791 242 574</a></span>
+      </div>
+    </div>
+    <div class="c-row">
+      <div class="c-icon">📍</div>
+      <div class="c-info">
+        <span class="c-label">Adresse</span>
+        <span class="c-val">El Harrach, Zemirli — Alger</span>
+      </div>
+    </div>
+    <div class="c-divider"></div>
+    <div class="c-row">
+      <div class="c-icon">💬</div>
+      <div class="c-info">
+        <span class="c-label">Biographie</span>
+        <span class="c-val" style="font-size:.82rem;color:var(--mid);line-height:1.5">Life is not perfect, but your nails can be 💅🩷<br>RDV un jour à l'avance — 10h du matin</span>
+      </div>
+    </div>
+    <div class="c-divider"></div>
+    <a href="https://www.instagram.com/onglerie_romy" target="_blank" rel="noopener" class="ig-link">
+      <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Voir sur Instagram
+    </a>
+  </div>
+  <button class="fab-toggle" onclick="toggleContact()" aria-label="Contact">
+    <span id="fabIcon">💬</span>
+  </button>
+</div>
+
+<script>
+  let open = false;
+  function toggleContact(e) {
+    if (e) e.preventDefault();
+    open = !open;
+    document.getElementById('contactPanel').classList.toggle('open', open);
+    document.getElementById('fabIcon').textContent = open ? '✕' : '💬';
+  }
+</script>
+</body>
+</html>
